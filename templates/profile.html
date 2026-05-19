@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+
+<body>
+    <h1>Сраница пользователя</h1>
+    Ваше имя : {{username}}
+
+
+    <a href="/logout">Выйти</a>
+
+
+    <div class="wrapper_img">
+        {% for art in arts%}
+        <div class="article_img">
+            <img src="/static/{{ art.image }}" width="250">
+            {{art.title}}
+            {{art.desc}}
+        </div>
+        {%endfor%}
+    </div>
+
+
+    <div>
+        <form method="POST" action="">
+
+            <p>
+                {{form.name_art.label}} <br />
+                {{form.name_art()}}
+            </p>
+            <p>
+                {{form.fio_name.label}}<br />
+                {{form.fio_name()}}
+            </p>
+            <p>
+                {{form.email_name.label}}<br />
+                {{form.email_name()}}
+            </p>
+            <p>
+                {{form.money.label}}<br />
+                {{form.money()}}
+            </p>
+            <p>
+                {{form.form_cost.label}}<br />
+                {{form.form_cost()}}
+            </p>
+
+            <div>
+                <button type="submit">Подать заявку</button>
+            </div>
+        </form>
+
+        {% for application in my_applecations %}
+        <div>
+            <p>Картина: {{ application.name_art }}</p>
+            <p>ФИО: {{ application.fio_name }}</p>
+            <p>Email: {{ application.email_name }}</p>
+            <p>Стоимость: {{ application.money }}</p>
+            <p>Оплата: {{ application.form_cost }}</p>
+            <p>Статус: {{ application.status }}</p>
+        </div>
+        <hr>
+        {% else %}
+        <p>У вас пока нет заявок</p>
+        {% endfor %}
+    </div>
+</body>
+
+</html>

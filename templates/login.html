@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Логин</title>
+</head>
+
+<body>
+    <h1>Логин</h1>
+
+
+    <form method="POST" action="">
+
+        <p>
+            {{form.username.label}} <br />
+            {{form.username()}}
+        </p>
+        <p>
+            {{form.password.label}}<br />
+            {{form.password()}}
+        </p>
+
+        <button type="submit">
+            Вход
+        </button>
+    </form>
+</body>
+
+</html>

@@ -1,0 +1,10 @@
+.wrapper_img {
+    display: flex;
+    gap: 50px;
+}
+
+.article_img {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}

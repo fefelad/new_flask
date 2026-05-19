@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h1>Админка</h1>
+
+    Вы зашли под логином : {{admin}}
+
+    <h2>
+        Завяки пользователей
+    </h2>
+    <div>
+        {% for application in applications %}
+        <div>
+            <p><b>Картина:</b> {{ application.name_art }}</p>
+            <p><b>ФИО:</b> {{ application.fio_name }}</p>
+            <p><b>Email:</b> {{ application.email_name }}</p>
+            <p><b>Стоимость:</b> {{ application.money }}</p>
+            <p><b>Текущая форма оплаты:</b> {{ application.form_cost }}</p>
+            <p><b>Статус:</b> {{ application.status }}</p>
+
+            <form method="POST" action="/admin_update_payment/{{ application.id }}">
+                <button type="submit" name="form_cost" value="Наличные">
+                    Наличные
+                </button>
+
+                <button type="submit" name="form_cost" value="Безналичный">
+                    Безналичный
+                </button>
+
+                <button type="submit" name="form_cost" value="Перевод">
+                    Перевод
+                </button>
+            </form>
+        </div>
+
+        <hr>
+        {%endfor%}
+    </div>
+    <a href="/logout">Выйти</a>
+</body>
+
+</html>
